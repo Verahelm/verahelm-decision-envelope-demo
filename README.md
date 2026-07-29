@@ -3,8 +3,8 @@
 This repository shows the public verification-only Action on two fictional pull
 requests:
 
-- blocked demonstration: link added after the public check is recorded;
-- passing demonstration: link added after the public check is recorded.
+- [blocked demonstration](https://github.com/Verahelm/verahelm-decision-envelope-demo/pull/1);
+- [passing demonstration](https://github.com/Verahelm/verahelm-decision-envelope-demo/pull/2).
 
 The base-controlled workflow selects one prebuilt fictional envelope from the
 branch name. It checks out and executes no pull-request code. The blocked case
