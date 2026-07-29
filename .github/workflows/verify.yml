@@ -29,7 +29,8 @@ jobs:
             *) exit 1 ;;
           esac
       - name: Verify fictional envelope
-        uses: Verahelm/verahelm-decision-envelope@v0.5.0
+        id: gate
+        uses: Verahelm/verahelm-decision-envelope@v0.6.0
         with:
           envelope: decision-envelope.json
           public-key: fixtures/public-key.pem
@@ -39,3 +40,25 @@ jobs:
           authority-id: synthetic-customer
           scope-environment: synthetic-staging
           scope-change: fictional-pull-request-42
+      - name: Assert bounded outputs
+        if: always()
+        env:
+          DEMO_BRANCH: ${{ github.head_ref }}
+          GATE_STATUS: ${{ steps.gate.outputs.status }}
+          GATE_VALID: ${{ steps.gate.outputs.valid }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$DEMO_BRANCH" in
+            demo/pass)
+              test "$GATE_STATUS" = pass
+              test "$GATE_VALID" = true
+              ;;
+            demo/blocked)
+              test "$GATE_STATUS" = blocked
+              test "$GATE_VALID" = false
+              ;;
+            *)
+              exit 1
+              ;;
+          esac
