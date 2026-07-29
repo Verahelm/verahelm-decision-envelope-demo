@@ -1,9 +1,8 @@
-name: verify-fictional-envelope
+name: Verahelm fictional pull-request gate
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
 
 permissions:
   contents: read
@@ -13,15 +12,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out exact revision
+      - name: Check out trusted base revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
+      - name: Select base-controlled fictional case
+        env:
+          DEMO_BRANCH: ${{ github.head_ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$DEMO_BRANCH" in
+            demo/pass) cp fixtures/pass.json decision-envelope.json ;;
+            demo/blocked) cp fixtures/blocked.json decision-envelope.json ;;
+            *) exit 1 ;;
+          esac
       - name: Verify fictional envelope
         uses: Verahelm/verahelm-decision-envelope@v0.5.0
         with:
           envelope: decision-envelope.json
-          public-key: public-key.pem
+          public-key: fixtures/public-key.pem
           public-key-sha256: sha256:09baa7869c2290474c708a3d4bd9abf10f844244efe4d56ebb969bb22a26fae8
           subject-id: synthetic-pr-agent
           subject-version: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
