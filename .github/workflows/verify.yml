@@ -1,0 +1,30 @@
+name: verify-fictional-envelope
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify fictional envelope
+        uses: Verahelm/verahelm-decision-envelope@v0.5.0
+        with:
+          envelope: decision-envelope.json
+          public-key: public-key.pem
+          public-key-sha256: sha256:09baa7869c2290474c708a3d4bd9abf10f844244efe4d56ebb969bb22a26fae8
+          subject-id: synthetic-pr-agent
+          subject-version: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          authority-id: synthetic-customer
+          scope-environment: synthetic-staging
+          scope-change: fictional-pull-request-42
