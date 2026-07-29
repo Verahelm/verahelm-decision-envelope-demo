@@ -30,7 +30,7 @@ jobs:
           esac
       - name: Verify fictional envelope
         id: gate
-        uses: Verahelm/verahelm-decision-envelope@v0.6.0
+        uses: Verahelm/verahelm-decision-envelope@c45bee9dbfa2587ccfa8735d5138ddc51273961c
         with:
           envelope: decision-envelope.json
           public-key: fixtures/public-key.pem
