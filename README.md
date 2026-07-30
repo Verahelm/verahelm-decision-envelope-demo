@@ -11,7 +11,7 @@ branch name. It checks out and executes no pull-request code. The blocked case
 fails because its signed public status is `blocked`; the passing case succeeds
 because its signed public status is `pass`. Neither result came from Verahelm's
 private engine. The workflow pins the verifier to the complete source commit
-for the immutable `v0.10.0` release.
+for the immutable `v0.10.2` release.
 
 All identifiers, digests, and key material are disposable conformance fixtures.
 No customer data, real engine output, private signing key, or confidential
